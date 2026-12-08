@@ -24,6 +24,30 @@
           "value": "该猜想精确刻画偏移从 0 改为 2 时第一条互补序列的逐项变化，给出周期为 3 的规律，并把论文在有限计算中观察到的同余模式推广到每个下标。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero both second sequences have value 1, so the first terms are 2 and 4 and the signed difference is 2. At indices with remainder 1 or 2, the formula gives 1.",
+        "correspondence": {
+          "conclusion": "For every natural index, the signed difference of the shifted first-sequence term and the base first-sequence term is 2 when the index is divisible by 3 and 1 otherwise.",
+          "correspondence": "The source's zero-indexed positive-integer sequences correspond to positive-valued functions on ℕ. The two structure instances apply the displayed equations, and the integer casts and remainder test directly express the signed piecewise difference.",
+          "definitions": "Section 1 treats a and b as the increasing enumerations of a positive-integer subset and its complement. The structure expresses the two strict orders, positivity, disjointness and full coverage.",
+          "hypotheses": "Both initial second-sequence values are 1. Each recurrence is imposed at every index, with comparison offsets fixed respectively at 0 and 2.",
+          "reviewer": "site-review-I99DKg3cqz6T6_DXbJWvZuwjXXHP_9hoFm2wj8uUSJs",
+          "scope": "The original numbered conjecture is the fixed comparison from 0 to 2. The next two conjectures compare with offsets 3 and 5. Example 11 asks about equal extrema for consecutive offsets in a finite window.",
+          "source_statement": "Clark Kimberling and Peter J. C. Moses, Complementary Equations with Advanced Subscripts, JIS 24 (2021), Article 21.3.3, Section 4, Conjecture 14, printed and PDF page 12. Journal TeX label conjC confirms the same equations and branches."
+        },
+        "dependencies": "The journal's Section 1, Section 4 heading, equation (11) and Conjecture 14 determine the target. Theorem 3 and Bogdanov's 2019 answer give the offset-zero formula. The fixed upstream Lean source supplies the all-index comparison.",
+        "domains": "The four sequence functions have domain ℕ, starting at zero. Strict monotonicity and positivity encode increasing sequences of positive integers. The difference takes values in ℤ.",
+        "evidence": {
+          "audit_sha256": "383605971dc9489eedc15cdb5b0c33e3665da09506572df5d2c6d7319adc7de5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "71ad8eced5ba412774c6fcea8f659be0f51fdaf6fd3a409ed2017baada84b477"
+        },
+        "nonvacuity": "At each of the two offsets the pinned source constructs a pair of ordered complementary sequences in successive blocks of seven. Each block contains one first-sequence term and six second-sequence terms. The source verifies both recurrences for every index and then proves uniqueness.",
+        "preparer": "site-publication-5ef4753351aec1618a09a81c5e18e461bb354cf7",
+        "reviewer": "site-review-I99DKg3cqz6T6_DXbJWvZuwjXXHP_9hoFm2wj8uUSJs",
+        "source_sha256": "a97ee1abe8ef48614dd404e9be7da56c84e22fca6d0c68e02f23a982d3d6434c",
+        "target_digest": "271abe0b0ff6f6707ab9302bdb56e09e6c559ebb5a5b02cf683d23294b449a4d"
+      },
       "source": {
         "authors": [
           "Clark Kimberling",
@@ -35,7 +59,7 @@
         "revision": "5ef4753351aec1618a09a81c5e18e461bb354cf7",
         "sha256": "a97ee1abe8ef48614dd404e9be7da56c84e22fca6d0c68e02f23a982d3d6434c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "271abe0b0ff6f6707ab9302bdb56e09e6c559ebb5a5b02cf683d23294b449a4d"
     }
   }
