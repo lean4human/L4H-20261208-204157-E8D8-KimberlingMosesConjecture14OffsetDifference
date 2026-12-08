@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The sequences are indexed from zero. Their values start in the positive integers, so zero is excluded from the coverage requirement.",
+      "clause": "increasing-complementary-enumerations",
+      "conclusion": "These constraints select precisely the increasing enumerations of complementary subsets described in Section 1.",
+      "definitions": "The two StrictMono fields give ordered enumerations, positivity restricts values, and disjointness and coverage partition the positive integers.",
+      "dependencies": "Section 1 on page 2 defines the complementary enumerations. The Lean hypotheses encode those definitions directly.",
+      "hypotheses": "Both solution pairs meet the same eight-field solution definition at their respective offsets.",
+      "nonvacuity": "The fixed seven-entry block constructions enumerate one entry and the other six entries per block, providing both solution pairs.",
+      "quantifiers": "Each sequence runs over every natural index. Coverage ranges over each positive integer.",
+      "scope_and_credit": "Kimberling and Moses use these definitions throughout the paper, including the comparison on page 12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero index is part of both domains and is evaluated using the same recurrence as every later index.",
+      "clause": "zero-index-initial-value",
+      "conclusion": "The recurrence at zero gives the base first term 2 and the shifted first term 4.",
+      "definitions": "The second sequence in a pair is the increasing enumeration of the complement of the first sequence.",
+      "dependencies": "The section heading on page 8 and equation (11) on page 9 fix the initial convention used in the comparison.",
+      "hypotheses": "Section 4 fixes the initial value and equation (11) explicitly gives it for each of the compared sequences.",
+      "nonvacuity": "The pinned block construction puts 1 into the second sequence in both compared pairs.",
+      "quantifiers": "The base and shifted solutions each impose the initial value on their second sequence.",
+      "scope_and_credit": "The frozen bilingual assumptions explicitly preserve the two initial values of the article.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both advanced indices at n = 0 equal zero. At later indices they remain defined over the full natural domain.",
+      "clause": "recurrence",
+      "conclusion": "Instantiating the common definition at 0 and 2 yields exactly the two equations displayed in Conjecture 14.",
+      "definitions": "The two advanced indices are twice and four times the index of the first-sequence term.",
+      "dependencies": "Section 4 gives the general equation and the two displayed equations specialize it to the two frozen offsets.",
+      "hypotheses": "The same complementary pair supplies both terms on the right side of its recurrence.",
+      "nonvacuity": "The fixed upstream proof constructs pairs satisfying the recurrence for both offsets by checking all three residue classes.",
+      "quantifiers": "For each pair, the equation holds at every natural index with the same fixed offset.",
+      "scope_and_credit": "The recurrence is shared with the adjacent conjectures, whose shifted equations use offsets 3 and 5 respectively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Offset zero is explicitly allowed and has initial first-sequence term 2.",
+      "clause": "comparison-offsets",
+      "conclusion": "The comparison uses the first sequence of each qualifying pair after fixing each pair's offset.",
+      "definitions": "The unhatted pair belongs to offset zero and the hatted pair belongs to offset two.",
+      "dependencies": "Page 12 and the journal TeX label conjC give the two equations with the same offsets and order.",
+      "hypotheses": "The preceding solution clauses apply independently to each pair and select the equations in the displayed order.",
+      "nonvacuity": "The fixed upstream declaration verifies existence by explicit blocks and identifies all admissible pairs with them by uniqueness.",
+      "quantifiers": "Four functions are universally quantified, and the implication applies to any qualifying pair of solutions.",
+      "scope_and_credit": "The printed introductory c ≥ 0 is vacuous for the displayed formulas. The frozen statement reads the displayed offsets literally.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the difference is 4 − 2 = 2. The remainder classes 1 and 2 share the other branch.",
+      "clause": "signed-difference-and-residues",
+      "conclusion": "The offset-2 term minus the offset-0 term equals 2 on multiples of three and 1 on both other residue classes.",
+      "definitions": "Casting both terms into the integers before subtraction gives the signed difference. The natural remainder modulo three encodes the two printed branches.",
+      "dependencies": "The publication's page 12 gives the ordered subtraction and the residue formula. The preceding N = 10000 describes the experimental sample.",
+      "hypotheses": "The premise consists of the complementary recurrence conditions at offsets 0 and 2.",
+      "nonvacuity": "Table 3 has initial differences 2, 1, 1. The pinned Lean proof establishes the universal identity using explicit sequences and uniqueness.",
+      "quantifiers": "The signed equality holds at every natural index, for every qualifying pair of solutions.",
+      "scope_and_credit": "Kimberling and Moses posed this comparison in 2021. Bogdanov's 2019 result gives the offset-zero formula and offset-one bounds. The fixed TrureTuring declaration proves the full offset-zero versus offset-two assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "71ad8eced5ba412774c6fcea8f659be0f51fdaf6fd3a409ed2017baada84b477",
+  "repository": "lean4human/L4H-20261208-204157-E8D8-KimberlingMosesConjecture14OffsetDifference",
+  "reviewer_operation": "site-review-I99DKg3cqz6T6_DXbJWvZuwjXXHP_9hoFm2wj8uUSJs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal PDF and its TeX source give the same Conjecture 14. The published bilingual text, frozen manuscript and formal target retain both strictly increasing, positive complementary enumerations, both initial conditions, both displayed equations and the universally quantified signed difference with its two branches. The introductory c ≥ 0 is unused in the displayed equations, which explicitly set the two offsets. The preceding computational upper bound describes how the conjecture was formed, while the displayed claim applies at every index. Section 1 fixes the complementary enumeration convention and Section 4 fixes the initial value. The difference at zero follows already from the two initial values and the recurrences. The complete fixed Lean proof applies to all qualifying pairs using existence and uniqueness, and the two formulations are equivalent by transferring each of the eight solution fields.",
+  "source_digest": "a97ee1abe8ef48614dd404e9be7da56c84e22fca6d0c68e02f23a982d3d6434c",
+  "target_id": "proposition"
+}

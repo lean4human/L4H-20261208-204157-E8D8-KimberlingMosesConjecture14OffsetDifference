@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Every positive integer occurs in exactly one of the two sequences.",
+      "id": "increasing-complementary-enumerations",
+      "lean_fragment": "a_mono : StrictMono a\n  b_mono : StrictMono b\n  a_pos : ∀ n : ℕ, 0 < a n\n  b_pos : ∀ n : ℕ, 0 < b n\n  disjoint : ∀ i j : ℕ, a i ≠ b j\n  covers : ∀ x : ℕ, 0 < x → (∃ i : ℕ, a i = x) ∨ (∃ j : ℕ, b j = x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Require $b_0=1$",
+      "id": "zero-index-initial-value",
+      "lean_fragment": "b_zero : b 0 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a_n=b_{2n}+b_{4n}+c$ for every $n\\in\\mathbb N_0$",
+      "id": "recurrence",
+      "lean_fragment": "equation : ∀ n : ℕ, a n = b (2 * n) + b (4 * n) + c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take any two complementary solutions $(a,b)$ and $(\\widehat a,\\widehat b)$ at offsets $0$ and $2$, respectively.",
+      "id": "comparison-offsets",
+      "lean_fragment": "∀ (a b aHat bHat : ℕ → ℕ),\n    L4HKimberlingMoses14Solution 0 a b →\n    L4HKimberlingMoses14Solution 2 aHat bHat →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\widehat a_n-a_n=\n\\begin{cases}\n2,&n\\equiv0\\pmod{3},\\\\\n1,&n\\not\\equiv0\\pmod{3}.\n\\end{cases}",
+      "id": "signed-difference-and-residues",
+      "lean_fragment": "∀ n : ℕ, (aHat n : ℤ) - (a n : ℤ) = if n % 3 = 0 then 2 else 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5ef4753351aec1618a09a81c5e18e461bb354cf7",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the authors' signed difference for arbitrary complementary solutions at offsets zero and two and every index starting from zero.",
+      "credit": "Clark Kimberling and Peter J. C. Moses posed Conjecture 14 in Complementary Equations with Advanced Subscripts, JIS 24 (2021), Article 21.3.3. Theorem 3 and Ilya Bogdanov's 2019 MathOverflow answer give the offset-zero formula. The pin 0f32282effa807a75103fd2a4049cebab2bf2f71 records TrureTuring's later full proof as KimberlingMosesOffsets.conjecture14.",
+      "motivation": "Section 4 compares complementary sequences subject to advanced subscripts as the constant in the equation changes. Table 3 and the later computations suggest an exact period-three difference for the comparison at offset two.",
+      "statement": "Take any two complementary solutions $(a,b)$ and $(\\widehat a,\\widehat b)$ at offsets $0$ and $2$, respectively. Thus $a_n=b_{2n}+b_{4n}$ and $\\widehat a_n=\\widehat b_{2n}+\\widehat b_{4n}+2$. Prove that for every integer $n\\ge0$, the signed difference in $\\mathbb Z$ satisfies\n\n$$\n\\widehat a_n-a_n=\n\\begin{cases}\n2,&n\\equiv0\\pmod{3},\\\\\n1,&n\\not\\equiv0\\pmod{3}.\n\\end{cases}\n$$",
+      "title": "Kimberling–Moses Conjecture 14 on the signed difference at offsets 0 and 2"
+    },
+    "zh": {
+      "contribution": "冻结命题对偏移 0 和 2 的任意两组合格互补解陈述原作者所给的有符号差公式，覆盖从零开始的每个下标。",
+      "credit": "Clark Kimberling 与 Peter J. C. Moses 在 2021 年发表于 Journal of Integer Sequences 的《Complementary Equations with Advanced Subscripts》中提出猜想 14。原文定理 3 和 Ilya Bogdanov 于 2019 年在 MathOverflow 的答复给出偏移 0 的显式公式。TrureTuring 的完整证明为固定提交 0f32282effa807a75103fd2a4049cebab2bf2f71 中的 KimberlingMosesOffsets.conjecture14。",
+      "motivation": "原论文第 4 节比较超前下标互补方程在常数改变时的解。表 3 与后续计算提示，从偏移 0 到偏移 2 的逐项差具有周期为 3 的精确规律。",
+      "statement": "任取偏移分别为 $0$ 和 $2$ 的两组互补解 $(a,b)$ 与 $(\\widehat a,\\widehat b)$，即 $a_n=b_{2n}+b_{4n}$ 且 $\\widehat a_n=\\widehat b_{2n}+\\widehat b_{4n}+2$。证明对于每个整数 $n\\ge0$，在 $\\mathbb Z$ 中取有符号差，有\n\n$$\n\\widehat a_n-a_n=\n\\begin{cases}\n2,&n\\equiv0\\pmod{3},\\\\\n1,&n\\not\\equiv0\\pmod{3}.\n\\end{cases}\n$$",
+      "title": "Kimberling–Moses 猜想 14：偏移 0 与 2 的逐项有符号差"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-204157-E8D8-KimberlingMosesConjecture14OffsetDifference",
+  "review_scope": {
+    "boundary_cases": "At zero both second sequences have value 1, so the first terms are 2 and 4 and the signed difference is 2. At indices with remainder 1 or 2, the formula gives 1.",
+    "correspondence": {
+      "conclusion": "For every natural index, the signed difference of the shifted first-sequence term and the base first-sequence term is 2 when the index is divisible by 3 and 1 otherwise.",
+      "correspondence": "The source's zero-indexed positive-integer sequences correspond to positive-valued functions on ℕ. The two structure instances apply the displayed equations, and the integer casts and remainder test directly express the signed piecewise difference.",
+      "definitions": "Section 1 treats a and b as the increasing enumerations of a positive-integer subset and its complement. The structure expresses the two strict orders, positivity, disjointness and full coverage.",
+      "hypotheses": "Both initial second-sequence values are 1. Each recurrence is imposed at every index, with comparison offsets fixed respectively at 0 and 2.",
+      "reviewer": "site-review-I99DKg3cqz6T6_DXbJWvZuwjXXHP_9hoFm2wj8uUSJs",
+      "scope": "The original numbered conjecture is the fixed comparison from 0 to 2. The next two conjectures compare with offsets 3 and 5. Example 11 asks about equal extrema for consecutive offsets in a finite window.",
+      "source_statement": "Clark Kimberling and Peter J. C. Moses, Complementary Equations with Advanced Subscripts, JIS 24 (2021), Article 21.3.3, Section 4, Conjecture 14, printed and PDF page 12. Journal TeX label conjC confirms the same equations and branches."
+    },
+    "dependencies": "The journal's Section 1, Section 4 heading, equation (11) and Conjecture 14 determine the target. Theorem 3 and Bogdanov's 2019 answer give the offset-zero formula. The fixed upstream Lean source supplies the all-index comparison.",
+    "domains": "The four sequence functions have domain ℕ, starting at zero. Strict monotonicity and positivity encode increasing sequences of positive integers. The difference takes values in ℤ.",
+    "nonvacuity": "At each of the two offsets the pinned source constructs a pair of ordered complementary sequences in successive blocks of seven. Each block contains one first-sequence term and six second-sequence terms. The source verifies both recurrences for every index and then proves uniqueness.",
+    "preparer": "site-publication-5ef4753351aec1618a09a81c5e18e461bb354cf7",
+    "reviewer": "site-review-I99DKg3cqz6T6_DXbJWvZuwjXXHP_9hoFm2wj8uUSJs",
+    "source_sha256": "a97ee1abe8ef48614dd404e9be7da56c84e22fca6d0c68e02f23a982d3d6434c",
+    "target_digest": "271abe0b0ff6f6707ab9302bdb56e09e6c559ebb5a5b02cf683d23294b449a4d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling",
+      "Peter J. C. Moses"
+    ],
+    "locator": "Section 4, Conjecture 14, printed p. 12.",
+    "path": "README.md",
+    "prior_credit": "Clark Kimberling and Peter J. C. Moses posed Conjecture 14 in the journal article. Their Theorem 3 gives the offset-0 formula, which also appears in Ilya Bogdanov’s 2019 answer. TrureTuring later proved the full offset-0 versus offset-2 comparison in Lean by constructing the complementary pairs in blocks of seven and proving uniqueness.",
+    "revision": "5ef4753351aec1618a09a81c5e18e461bb354cf7",
+    "sha256": "a97ee1abe8ef48614dd404e9be7da56c84e22fca6d0c68e02f23a982d3d6434c"
+  },
+  "source_digest": "a97ee1abe8ef48614dd404e9be7da56c84e22fca6d0c68e02f23a982d3d6434c",
+  "sources": {
+    "README.md": {
+      "sha256": "a97ee1abe8ef48614dd404e9be7da56c84e22fca6d0c68e02f23a982d3d6434c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Order.Monotone.Basic\n\n/-- Two strictly increasing sequences, indexed from zero, whose ranges partition\nthe positive integers and which solve the complementary equation at offset `c`. -/\nstructure L4HKimberlingMoses14Solution (c : ℕ) (a b : ℕ → ℕ) : Prop where\n  a_mono : StrictMono a\n  b_mono : StrictMono b\n  a_pos : ∀ n : ℕ, 0 < a n\n  b_pos : ∀ n : ℕ, 0 < b n\n  disjoint : ∀ i j : ℕ, a i ≠ b j\n  covers : ∀ x : ℕ, 0 < x → (∃ i : ℕ, a i = x) ∨ (∃ j : ℕ, b j = x)\n  b_zero : b 0 = 1\n  equation : ∀ n : ℕ, a n = b (2 * n) + b (4 * n) + c\n\n/-- Kimberling–Moses Conjecture 14, JIS 24 (2021), §4, p. 12. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (a b aHat bHat : ℕ → ℕ),\n    L4HKimberlingMoses14Solution 0 a b →\n    L4HKimberlingMoses14Solution 2 aHat bHat →\n    ∀ n : ℕ, (aHat n : ℤ) - (a n : ℤ) = if n % 3 = 0 then 2 else 1\n",
+    "state": "preparing",
+    "target_digest": "271abe0b0ff6f6707ab9302bdb56e09e6c559ebb5a5b02cf683d23294b449a4d"
+  },
+  "target_id": "proposition"
+}
