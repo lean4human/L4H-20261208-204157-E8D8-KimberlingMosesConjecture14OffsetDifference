@@ -9,5 +9,34 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-204157-E8D8-KimberlingMosesConjecture14OffsetDifference",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Take any two complementary solutions $(a,b)$ and $(\\widehat a,\\widehat b)$ at offsets $0$ and $2$, respectively. Thus $a_n=b_{2n}+b_{4n}$ and $\\widehat a_n=\\widehat b_{2n}+\\widehat b_{4n}+2$. Prove that for every integer $n\\ge0$, the signed difference in $\\mathbb Z$ satisfies\n\n$$\n\\widehat a_n-a_n=\n\\begin{cases}\n2,&n\\equiv0\\pmod{3},\\\\\n1,&n\\not\\equiv0\\pmod{3}.\n\\end{cases}\n$$",
+          "title": "Kimberling–Moses Conjecture 14 on the signed difference at offsets 0 and 2",
+          "value": "The conjecture gives an exact period-three rule for how the first complementary sequence changes when the offset moves from 0 to 2. It extends the residue pattern observed in the paper’s finite computations to every index."
+        },
+        "zh": {
+          "statement": "任取偏移分别为 $0$ 和 $2$ 的两组互补解 $(a,b)$ 与 $(\\widehat a,\\widehat b)$，即 $a_n=b_{2n}+b_{4n}$ 且 $\\widehat a_n=\\widehat b_{2n}+\\widehat b_{4n}+2$。证明对于每个整数 $n\\ge0$，在 $\\mathbb Z$ 中取有符号差，有\n\n$$\n\\widehat a_n-a_n=\n\\begin{cases}\n2,&n\\equiv0\\pmod{3},\\\\\n1,&n\\not\\equiv0\\pmod{3}.\n\\end{cases}\n$$",
+          "title": "Kimberling–Moses 猜想 14：偏移 0 与 2 的逐项有符号差",
+          "value": "该猜想精确刻画偏移从 0 改为 2 时第一条互补序列的逐项变化，给出周期为 3 的规律，并把论文在有限计算中观察到的同余模式推广到每个下标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling",
+          "Peter J. C. Moses"
+        ],
+        "locator": "Section 4, Conjecture 14, printed p. 12.",
+        "path": "README.md",
+        "prior_credit": "Clark Kimberling and Peter J. C. Moses posed Conjecture 14 in the journal article. Their Theorem 3 gives the offset-0 formula, which also appears in Ilya Bogdanov’s 2019 answer. TrureTuring later proved the full offset-0 versus offset-2 comparison in Lean by constructing the complementary pairs in blocks of seven and proving uniqueness.",
+        "revision": "5ef4753351aec1618a09a81c5e18e461bb354cf7",
+        "sha256": "a97ee1abe8ef48614dd404e9be7da56c84e22fca6d0c68e02f23a982d3d6434c"
+      },
+      "state": "preparing",
+      "target_digest": "271abe0b0ff6f6707ab9302bdb56e09e6c559ebb5a5b02cf683d23294b449a4d"
+    }
+  }
 }
